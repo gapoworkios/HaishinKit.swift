@@ -44,13 +44,13 @@ open class GLHKView: GLKView, NetStreamRenderer {
     }
 
     override public init(frame: CGRect) {
-        super.init(frame: frame, context: EAGLContext(api: .openGLES2)!)
+        super.init(frame: frame, context: EAGLContext(api: .openGLES3)!)
         awakeFromNib()
     }
 
     public required init?(coder aDecoder: NSCoder) {
         super.init(coder: aDecoder)
-        self.context = EAGLContext(api: .openGLES2)!
+        self.context = EAGLContext(api: .openGLES3)!
     }
 
     override open func awakeFromNib() {
