@@ -23,7 +23,7 @@ final class PronamaEffect: VideoEffect {
         super.init()
     }
 
-    override func execute(_ image: CIImage, info: CMSampleBuffer?) -> CIImage {
+    override func execute(_ image: CIImage, pixelBuffer: CVPixelBuffer, info: CMSampleBuffer?) -> CIImage {
         guard let filter: CIFilter = filter else {
             return image
         }
@@ -37,7 +37,7 @@ final class PronamaEffect: VideoEffect {
 final class MonochromeEffect: VideoEffect {
     let filter: CIFilter? = CIFilter(name: "CIColorMonochrome")
 
-    override func execute(_ image: CIImage, info: CMSampleBuffer?) -> CIImage {
+    override func execute(_ image: CIImage, pixelBuffer: CVPixelBuffer, info: CMSampleBuffer?) -> CIImage {
         guard let filter: CIFilter = filter else {
             return image
         }
