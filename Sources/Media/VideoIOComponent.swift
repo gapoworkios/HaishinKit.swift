@@ -388,7 +388,7 @@ final class VideoIOComponent: IOComponent {
     func effect(_ buffer: CVImageBuffer, info: CMSampleBuffer?) -> CIImage {
         var image = CIImage(cvPixelBuffer: buffer)
         for effect in effects {
-            image = effect.execute(image, pixelBuffer: buffer, info: info)
+            image = effect.execute(image, info: info)
         }
         return image
     }

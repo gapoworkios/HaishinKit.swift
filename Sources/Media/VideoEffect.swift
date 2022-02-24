@@ -6,7 +6,7 @@ import CoreVideo
 open class VideoEffect: NSObject {
     open var ciContext: CIContext?
 
-    open func execute(_ image: CIImage, pixelBuffer: CVPixelBuffer, info: CMSampleBuffer?) -> CIImage {
+    open func execute(_ image: CIImage, info: CMSampleBuffer?) -> CIImage {
         image
     }
 }
