@@ -640,3 +640,11 @@ extension RTMPStream: AVMixerDelegate {
         delegate?.rtmpStream(self, didOutput: buffer, presentationTimeStamp: presentationTimeStamp)
     }
 }
+
+extension RTMPStream {
+    public func updateEffectsManager(block: @escaping (() -> Void)) {
+        mixer.videoIO.lockQueue.async {
+            block()
+        }
+    }
+}
